@@ -1,0 +1,31 @@
+﻿变量,类型,中文含义,时间对齐,是否用未来信息
+r,base,对数收益率 ln(C_t/C_{t-1}),<=t,否
+r2,base,收益平方 r_t^2,<=t,否
+abs_r,base,绝对收益 |r_t|,<=t,否
+rv1..rv5,target,未来 h 日已实现方差 sum_{i=1..h} r_{t+i}^2,>t,是(目标，合法)
+park1..park5,target,未来 h 日 Parkinson 已实现方差,>t,是(目标，合法)
+park_d,feature,当日 Parkinson 方差 [ln(H/L)]^2/(4ln2),<=t,否
+r_lag1..5,feature,滞后 k 日收益率,<=t,否
+rv_d,feature,当日已实现方差 r_t^2（HAR 日分量）,<=t,否
+rv_w,feature,过去 5 日 r^2 均值（HAR 周分量）,<=t,否
+rv_m,feature,过去 22 日 r^2 均值（HAR 月分量）,<=t,否
+log_rv_d/w/m,feature,上述三项取对数,<=t,否
+park_w/m,feature,Parkinson 的周/月均值,<=t,否
+log_park_w,feature,park_w 取对数,<=t,否
+vol_ratio,feature,rv_d / rv_m：短期波动相对月度水平的倍数,<=t,否
+vol_chg,feature,成交量变化率 V_t/V_{t-1}-1,<=t,否
+log_amount,feature,ln(成交额),<=t,否
+turnover,feature,换手率 turnover_pct,<=t,否
+turnover_ratio,feature,换手率 / 22日均换手率,<=t,否
+amihud,feature,Amihud 非流动性 |r_t|/成交额(亿元),<=t,否
+hl_range,feature,日内振幅 (H-L)/C,<=t,否
+gap,feature,隔夜跳空 ln(O_t/C_{t-1}),<=t,否
+v_d,feature,低噪声日方差代理 park_d + gap^2（SARIMA 建模对象）,<=t,否
+log_v_d,feature,v_d 取对数,<=t,否
+adr,feature,涨跌家数比 (U-D)/(U+D),<=t,否
+up_ratio,feature,上涨家数占比 U/total,<=t,否
+adr_chg,feature,ADR 一阶差分,<=t,否
+ma_gap20,feature,距 20 日均线偏离 C/MA20-1,<=t,否
+mom5/20,feature,5/20 日动量,<=t,否
+dow,feature,星期（0=周一）,<=t,否
+month,feature,月份 1-12,<=t,否

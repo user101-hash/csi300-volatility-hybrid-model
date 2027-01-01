@@ -1,0 +1,30 @@
+# 虚拟环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 数据库（体积过大，不入库；如需使用 SQLite，请放到 data/raw/ 并保持被忽略）
+*.db
+*.sqlite
+*.sqlite3
+
+# 模型权重与临时产物
+models/
+*.pt
+*.pth
+*.ckpt
+~$*
+*.tmp
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 本地渲染/导出目录
+_render_report/
+slidep/
